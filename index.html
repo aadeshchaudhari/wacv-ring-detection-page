@@ -39,6 +39,8 @@
   .img-grid.cols-3 { grid-template-columns:repeat(3,1fr); }
   .img-grid .placeholder { min-height:200px; }
   .img-grid img { width:100%; border-radius:6px; display:block; }
+  /* qualitative grid: force all 6 cells to identical size/shape */
+  .img-grid.qual img { aspect-ratio:4/3; object-fit:cover; }
   .bibtex-box { background:#f5f5f5; border-radius:8px; padding:1.2rem; overflow-x:auto; }
   pre { background:transparent; padding:0; }
   footer { padding:2rem 1rem; text-align:center; color:#777; font-size:0.9rem; }
@@ -101,7 +103,9 @@
 <!-- ===== TEASER ===== -->
 <section class="section" style="padding-top:0;">
   <div class="container content-narrow">
-    <img src="teaser.png" alt="Teaser" style="width:100%; border-radius:8px;">
+    <object data="teaser.pdf" type="application/pdf" style="width:100%; height:520px; border:none; border-radius:8px;">
+      <p><a href="teaser.pdf">Download teaser (PDF)</a></p>
+    </object>
     <p class="figcap">Detecting and localizing small components (harness rings) on forestry harvester frames for automated visual quality inspection.</p>
   </div>
 </section>
@@ -134,7 +138,9 @@
 <section class="section" style="padding-top:0;">
   <div class="container content-narrow">
     <h2 class="title is-3 section-title">Method</h2>
-    <img src="pipeline.png" alt="Pipeline" style="width:100%; border-radius:8px;">
+    <object data="pipeline.pdf" type="application/pdf" style="width:100%; height:600px; border:none; border-radius:8px;">
+      <p><a href="pipeline.pdf">Download pipeline figure (PDF)</a></p>
+    </object>
     <p class="figcap">Figure 2. Overall pipeline of our proposed system.</p>
 
     <div class="content is-size-5 has-text-justified" style="margin-top:1.5rem;">
@@ -217,7 +223,7 @@
   <div class="container content-narrow">
     <h2 class="title is-3 section-title">Qualitative Results</h2>
 
-    <div class="img-grid cols-3">
+    <div class="img-grid cols-3 qual">
       <img src="qual_a_detection_green.jpg" alt="Qualitative A detection">
       <img src="qual_b_detection_green.jpg" alt="Qualitative B detection">
       <img src="qual_c_detection_green.jpg" alt="Qualitative C detection">
@@ -227,7 +233,9 @@
     </div>
     <p class="figcap">Qualitative results. Top row: real images with detections (green: ground-truth, red: detection). Bottom row: ring-presence heatmaps. Columns: Excellent (recall &gt; 75%), Good (recall 50&ndash;75%), Average (recall &lt; 50%).</p>
 
-    <img src="f1_vs_n.png" alt="F1 vs N plot" style="width:100%; max-width:720px; display:block; margin:0 auto; border-radius:8px;">
+    <object data="f1_vs_n.pdf" type="application/pdf" style="width:100%; max-width:720px; height:520px; display:block; margin:0 auto; border:none; border-radius:8px;">
+      <p><a href="f1_vs_n.pdf">Download F1 vs N plot (PDF)</a></p>
+    </object>
     <p class="figcap">Comparison of the proposed approach against the baseline for different numbers of real training images.</p>
   </div>
 </section>
