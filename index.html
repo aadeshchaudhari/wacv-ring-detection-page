@@ -33,6 +33,12 @@
      color:#7a7a7a; font-style:italic; min-height:260px; padding:1rem;
   }
   .figcap { text-align:center; color:#555; font-size:0.95rem; margin-top:0.6rem; }
+  .tabcap { text-align:center; color:#555; font-size:0.95rem; margin-bottom:0.6rem; }
+  .img-grid { display:grid; gap:10px; }
+  .img-grid.cols-2 { grid-template-columns:repeat(2,1fr); }
+  .img-grid.cols-3 { grid-template-columns:repeat(3,1fr); }
+  .img-grid .placeholder { min-height:200px; }
+  .img-grid img { width:100%; border-radius:6px; display:block; }
   .bibtex-box { background:#f5f5f5; border-radius:8px; padding:1.2rem; overflow-x:auto; }
   pre { background:transparent; padding:0; }
   footer { padding:2rem 1rem; text-align:center; color:#777; font-size:0.9rem; }
@@ -140,20 +146,86 @@
       </ol>
     </div>
 
-    <div class="placeholder" style="margin-top:1.5rem;">Training approach figure &mdash; replace with training.png</div>
-    <p class="figcap">Overview of the training approach. Phase-1: pre-training on synthetic images with DINOv3 &amp; MLP. Phase-2: fine-tuning on real images using transferred weights from Phase-1.</p>
   </div>
 </section>
 
 <hr>
 
-<!-- ===== RESULTS ===== -->
+<!-- ===== REAL AND SYNTHETIC IMAGES ===== -->
 <section class="section" style="padding-top:0;">
   <div class="container content-narrow">
-    <h2 class="title is-3 section-title">Results</h2>
+    <h2 class="title is-3 section-title">Real and Synthetic Images</h2>
 
-    <div class="placeholder">Qualitative results figure &mdash; replace with qualitative.png</div>
-    <p class="figcap">Qualitative results. Top row: real images with detections (green: ground-truth, red: detection). Bottom row: ring-presence heatmaps.</p>
+    <div class="placeholder">Real frame &mdash; replace with real_frame.png</div>
+    <p class="figcap">Real forestry harvester frame with harness rings; small, multiple, and difficult to inspect.</p>
+
+    <div class="img-grid cols-2" style="margin-top:1.5rem;">
+      <div class="placeholder">synthetic_1.png</div>
+      <div class="placeholder">synthetic_2.png</div>
+      <div class="placeholder">mask_1.png</div>
+      <div class="placeholder">mask_2.png</div>
+    </div>
+    <p class="figcap">Synthetic images of the harvester frame from two viewpoints (top row) and corresponding segmentation masks (bottom row). Blue: harvester frame, Green: harness rings.</p>
+  </div>
+</section>
+
+<hr>
+
+<!-- ===== TABLE RESULTS ===== -->
+<section class="section" style="padding-top:0;">
+  <div class="container content-narrow">
+    <h2 class="title is-3 section-title">Quantitative Results</h2>
+
+    <p class="tabcap">Table 1. Training strategy at N = 150. Synthetic pre-training followed by real fine-tuning performs best.</p>
+    <div class="table-container">
+      <table class="table is-bordered is-striped is-narrow is-hoverable is-fullwidth has-text-centered">
+        <thead>
+          <tr><th>Configuration</th><th>Strict F1</th><th>Lenient F1</th></tr>
+        </thead>
+        <tbody>
+          <tr style="background:#fff3bf;"><td class="has-text-left"><strong>Proposed (pre-train + fine-tune)</strong></td><td><strong>0.742</strong></td><td><strong>0.815</strong></td></tr>
+          <tr><td class="has-text-left">Combined (synthetic &amp; real)</td><td>0.636</td><td>0.778</td></tr>
+          <tr><td class="has-text-left">Real only</td><td>0.653</td><td>0.742</td></tr>
+          <tr><td class="has-text-left">Synthetic only (N = 0)</td><td>0.091</td><td>0.242</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="tabcap" style="margin-top:1.5rem;">Table 2. Component ablation at N = 150. Proposed includes SAM3, background blurring, and DINOv3-L with LoRA. Heatmap kernel, Gaussian width (&sigma;), and peak threshold (&tau;) ablations are reported in the paper.</p>
+    <div class="table-container">
+      <table class="table is-bordered is-striped is-narrow is-hoverable is-fullwidth has-text-centered">
+        <thead>
+          <tr><th>Configuration</th><th>Strict F1</th><th>Lenient F1</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="has-text-left">Proposed</td><td>0.742</td><td>0.815</td></tr>
+          <tr style="background:#fff3bf;"><td class="has-text-left"><strong>Black background (vs. blur)</strong></td><td><strong>0.749</strong></td><td><strong>0.853</strong></td></tr>
+          <tr><td class="has-text-left">DINOv3-H backbone</td><td>0.718</td><td>0.841</td></tr>
+          <tr><td class="has-text-left">w/o SAM3 masking</td><td>0.640</td><td>0.832</td></tr>
+          <tr><td class="has-text-left">Full fine-tuning (vs. LoRA)</td><td>0.686</td><td>0.824</td></tr>
+          <tr><td class="has-text-left">w/o LoRA (frozen backbone)</td><td>0.371</td><td>0.615</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- ===== QUALITATIVE RESULTS ===== -->
+<section class="section" style="padding-top:0;">
+  <div class="container content-narrow">
+    <h2 class="title is-3 section-title">Qualitative Results</h2>
+
+    <div class="img-grid cols-3">
+      <div class="placeholder">qual_a_detection_green.jpg</div>
+      <div class="placeholder">qual_b_detection_green.jpg</div>
+      <div class="placeholder">qual_c_detection_green.jpg</div>
+      <div class="placeholder">qual_a_heatmap.jpg</div>
+      <div class="placeholder">qual_b_heatmap.jpg</div>
+      <div class="placeholder">qual_c_heatmap.jpg</div>
+    </div>
+    <p class="figcap">Qualitative results. Top row: real images with detections (green: ground-truth, red: detection). Bottom row: ring-presence heatmaps. Columns: Excellent (recall &gt; 75%), Good (recall 50&ndash;75%), Average (recall &lt; 50%).</p>
 
     <div class="placeholder" style="margin-top:1.5rem;">F1 vs. N plot &mdash; replace with f1_vs_n.png</div>
     <p class="figcap">Comparison of the proposed approach against the baseline for different numbers of real training images.</p>
