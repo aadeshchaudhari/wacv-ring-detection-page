@@ -32,7 +32,7 @@
      display:flex; align-items:center; justify-content:center; text-align:center;
      color:#7a7a7a; font-style:italic; min-height:260px; padding:1rem;
   }
-  .figcap { text-align:center; color:#444; font-size:1.25rem; line-height:1.5; margin-top:0.8rem; }
+  .figcap { text-align:center; color:#444; font-size:1.35rem; line-height:1.55; margin-top:0.8rem; }
   .tabcap { text-align:center; color:#444; font-size:1.25rem; line-height:1.5; margin-bottom:0.8rem; }
   .img-grid { display:grid; gap:10px; }
   .img-grid.cols-2 { grid-template-columns:repeat(2,1fr); }
@@ -104,7 +104,7 @@
 <section class="section" style="padding-top:0;">
   <div class="container content-narrow">
     <img src="teaser.png" alt="Teaser" style="width:100%; border-radius:8px;">
-    <p class="figcap">Detecting and localizing small components (harness rings) on forestry harvester frames for automated visual quality inspection.</p>
+    <p class="figcap"><strong>Figure 1.</strong> Detecting and localizing small components (harness rings) on forestry harvester frames for automated visual quality inspection.</p>
   </div>
 </section>
 
@@ -137,7 +137,7 @@
   <div class="container content-narrow">
     <h2 class="title is-3 section-title">Method</h2>
     <img src="pipeline.png" alt="Pipeline" style="width:100%; border-radius:8px;">
-    <p class="figcap">Figure 2. Overall pipeline of our proposed system.</p>
+    <p class="figcap"><strong>Figure 2.</strong> Overall pipeline of our proposed system.</p>
 
     <div class="content is-size-5 has-text-justified" style="margin-top:1.5rem;">
       <p><strong>Our pipeline includes three key steps:</strong></p>
@@ -159,7 +159,7 @@
     <h2 class="title is-3 section-title">Real and Synthetic Images</h2>
 
     <img src="real_frame.png" alt="Real harvester frame" style="width:100%; border-radius:8px;">
-    <p class="figcap">Real forestry harvester frame with harness rings; small, multiple, and difficult to inspect.</p>
+    <p class="figcap"><strong>Figure 3.</strong> Real forestry harvester frame with harness rings; small, multiple, and difficult to inspect.</p>
 
     <div class="img-grid cols-2" style="margin-top:1.5rem;">
       <img src="synthetic_1.png" alt="Synthetic image 1">
@@ -167,7 +167,7 @@
       <img src="mask_1.png" alt="Mask 1">
       <img src="mask_2.png" alt="Mask 2">
     </div>
-    <p class="figcap">Synthetic images of the harvester frame from two viewpoints (top row) and corresponding segmentation masks (bottom row). Blue: harvester frame, Green: harness rings.</p>
+    <p class="figcap"><strong>Figure 4.</strong> Synthetic images of the harvester frame from two viewpoints (top row) and corresponding segmentation masks (bottom row). Blue: harvester frame, Green: harness rings.</p>
   </div>
 </section>
 
@@ -274,10 +274,10 @@
       <img src="qual_b_heatmap.jpg" alt="Qualitative B heatmap">
       <img src="qual_c_heatmap.jpg" alt="Qualitative C heatmap">
     </div>
-    <p class="figcap">Qualitative results. Top row: real images with detections (green: ground-truth, red: detection). Bottom row: ring-presence heatmaps. Columns: Excellent (recall &gt; 75%), Good (recall 50&ndash;75%), Average (recall &lt; 50%).</p>
+    <p class="figcap"><strong>Figure 5.</strong> Qualitative results. Top row: real images with detections (green: ground-truth, red: detection). Bottom row: ring-presence heatmaps. Columns: Excellent (recall &gt; 75%), Good (recall 50&ndash;75%), Average (recall &lt; 50%).</p>
 
     <img src="f1_vs_n.png" alt="F1 vs N plot" style="width:100%; max-width:720px; display:block; margin:0 auto; border-radius:8px;">
-    <p class="figcap">Comparison of the proposed approach against the baseline for different numbers of real training images.</p>
+    <p class="figcap"><strong>Figure 6.</strong> Comparison of the proposed approach against the baseline for different numbers of real training images.</p>
   </div>
 </section>
 
