@@ -34,6 +34,9 @@
   }
   .figcap { text-align:center; color:#444; font-size:1.35rem; line-height:1.55; margin-top:0.8rem; }
   .tabcap { text-align:center; color:#444; font-size:1.25rem; line-height:1.5; margin-bottom:0.8rem; }
+  /* center every cell (header + first column) in result tables */
+  .table-container table th,
+  .table-container table td { text-align:center !important; vertical-align:middle; }
   .img-grid { display:grid; gap:10px; }
   .img-grid.cols-2 { grid-template-columns:repeat(2,1fr); }
   .img-grid.cols-3 { grid-template-columns:repeat(3,1fr); }
@@ -178,7 +181,7 @@
   <div class="container content-narrow">
     <h2 class="title is-3 section-title">Quantitative Results</h2>
 
-    <p class="tabcap">Table 1. Training strategy at N = 150. Synthetic pre-training followed by real fine-tuning performs best.</p>
+    <p class="tabcap"><strong>Table 1.</strong> Training strategy at N = 150. Synthetic pre-training followed by real fine-tuning performs best.</p>
     <div class="table-container">
       <table class="table is-bordered is-striped is-narrow is-hoverable is-fullwidth has-text-centered">
         <thead>
@@ -193,7 +196,7 @@
       </table>
     </div>
 
-    <p class="tabcap" style="margin-top:1.5rem;">Table 2. Component ablation at N = 150. Proposed includes SAM3, background blurring, and DINOv3-L with LoRA.</p>
+    <p class="tabcap" style="margin-top:1.5rem;"><strong>Table 2.</strong> Component ablation at N = 150. Proposed includes SAM3, background blurring, and DINOv3-L with LoRA.</p>
     <div class="table-container">
       <table class="table is-bordered is-striped is-narrow is-hoverable is-fullwidth has-text-centered">
         <thead>
@@ -210,7 +213,7 @@
       </table>
     </div>
 
-    <p class="tabcap" style="margin-top:1.5rem;">Table 3. Heatmap kernel ablation at N = 150. The Gaussian kernel performs best.</p>
+    <p class="tabcap" style="margin-top:1.5rem;"><strong>Table 3.</strong> Heatmap kernel ablation at N = 150. The Gaussian kernel performs best.</p>
     <div class="table-container">
       <table class="table is-bordered is-striped is-narrow is-hoverable is-fullwidth has-text-centered">
         <thead>
@@ -224,7 +227,7 @@
       </table>
     </div>
 
-    <p class="tabcap" style="margin-top:1.5rem;">Table 4. Gaussian width (&sigma;) ablation at N = 150.</p>
+    <p class="tabcap" style="margin-top:1.5rem;"><strong>Table 4.</strong> Gaussian width (&sigma;) ablation at N = 150.</p>
     <div class="table-container">
       <table class="table is-bordered is-striped is-narrow is-hoverable is-fullwidth has-text-centered">
         <thead>
@@ -241,7 +244,7 @@
       </table>
     </div>
 
-    <p class="tabcap" style="margin-top:1.5rem;">Table 5. Peak threshold (&tau;) ablation at N = 150.</p>
+    <p class="tabcap" style="margin-top:1.5rem;"><strong>Table 5.</strong> Peak threshold (&tau;) ablation at N = 150.</p>
     <div class="table-container">
       <table class="table is-bordered is-striped is-narrow is-hoverable is-fullwidth has-text-centered">
         <thead>
