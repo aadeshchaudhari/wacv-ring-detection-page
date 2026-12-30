@@ -32,8 +32,8 @@
      display:flex; align-items:center; justify-content:center; text-align:center;
      color:#7a7a7a; font-style:italic; min-height:260px; padding:1rem;
   }
-  .figcap { text-align:center; color:#555; font-size:0.95rem; margin-top:0.6rem; }
-  .tabcap { text-align:center; color:#555; font-size:0.95rem; margin-bottom:0.6rem; }
+  .figcap { text-align:center; color:#444; font-size:1.25rem; line-height:1.5; margin-top:0.8rem; }
+  .tabcap { text-align:center; color:#444; font-size:1.25rem; line-height:1.5; margin-bottom:0.8rem; }
   .img-grid { display:grid; gap:10px; }
   .img-grid.cols-2 { grid-template-columns:repeat(2,1fr); }
   .img-grid.cols-3 { grid-template-columns:repeat(3,1fr); }
@@ -193,7 +193,7 @@
       </table>
     </div>
 
-    <p class="tabcap" style="margin-top:1.5rem;">Table 2. Component ablation at N = 150. Proposed includes SAM3, background blurring, and DINOv3-L with LoRA. Heatmap kernel, Gaussian width (&sigma;), and peak threshold (&tau;) ablations are reported in the paper.</p>
+    <p class="tabcap" style="margin-top:1.5rem;">Table 2. Component ablation at N = 150. Proposed includes SAM3, background blurring, and DINOv3-L with LoRA.</p>
     <div class="table-container">
       <table class="table is-bordered is-striped is-narrow is-hoverable is-fullwidth has-text-centered">
         <thead>
@@ -206,6 +206,53 @@
           <tr><td class="has-text-left">w/o SAM3 masking</td><td>0.640</td><td>0.832</td></tr>
           <tr><td class="has-text-left">Full fine-tuning (vs. LoRA)</td><td>0.686</td><td>0.824</td></tr>
           <tr><td class="has-text-left">w/o LoRA (frozen backbone)</td><td>0.371</td><td>0.615</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="tabcap" style="margin-top:1.5rem;">Table 3. Heatmap kernel ablation at N = 150. The Gaussian kernel performs best.</p>
+    <div class="table-container">
+      <table class="table is-bordered is-striped is-narrow is-hoverable is-fullwidth has-text-centered">
+        <thead>
+          <tr><th>Heatmap kernel</th><th>Strict F1</th><th>Lenient F1</th></tr>
+        </thead>
+        <tbody>
+          <tr style="background:#fff3bf;"><td class="has-text-left"><strong>Gaussian (&sigma; = 40)</strong></td><td><strong>0.742</strong></td><td><strong>0.815</strong></td></tr>
+          <tr><td class="has-text-left">Linear</td><td>0.662</td><td>0.731</td></tr>
+          <tr><td class="has-text-left">Plain</td><td>0.321</td><td>0.357</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="tabcap" style="margin-top:1.5rem;">Table 4. Gaussian width (&sigma;) ablation at N = 150.</p>
+    <div class="table-container">
+      <table class="table is-bordered is-striped is-narrow is-hoverable is-fullwidth has-text-centered">
+        <thead>
+          <tr><th>Gaussian width &sigma;</th><th>Strict F1</th><th>Lenient F1</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="has-text-left">&sigma; = 20</td><td>0.107</td><td>0.604</td></tr>
+          <tr style="background:#fff3bf;"><td class="has-text-left"><strong>&sigma; = 40</strong></td><td><strong>0.742</strong></td><td><strong>0.815</strong></td></tr>
+          <tr><td class="has-text-left">&sigma; = 50</td><td>0.713</td><td>0.795</td></tr>
+          <tr><td class="has-text-left">&sigma; = 60</td><td>0.678</td><td>0.778</td></tr>
+          <tr><td class="has-text-left">&sigma; = 80</td><td>0.701</td><td>0.769</td></tr>
+          <tr><td class="has-text-left">&sigma; = 100</td><td>0.693</td><td>0.754</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="tabcap" style="margin-top:1.5rem;">Table 5. Peak threshold (&tau;) ablation at N = 150.</p>
+    <div class="table-container">
+      <table class="table is-bordered is-striped is-narrow is-hoverable is-fullwidth has-text-centered">
+        <thead>
+          <tr><th>Peak threshold &tau;</th><th>Strict F1</th><th>Lenient F1</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="has-text-left">&tau; = 0.70</td><td>0.730</td><td>0.810</td></tr>
+          <tr><td class="has-text-left">&tau; = 0.75</td><td>0.736</td><td>0.816</td></tr>
+          <tr style="background:#fff3bf;"><td class="has-text-left"><strong>&tau; = 0.80</strong></td><td><strong>0.742</strong></td><td>0.815</td></tr>
+          <tr><td class="has-text-left">&tau; = 0.85</td><td>0.737</td><td>0.811</td></tr>
+          <tr><td class="has-text-left">&tau; = 0.90</td><td>0.689</td><td>0.766</td></tr>
         </tbody>
       </table>
     </div>
@@ -261,10 +308,9 @@
     <h2 class="title is-3 section-title">Acknowledgements</h2>
     <div class="content has-text-justified">
       <p>
-        This paper is based on results obtained from the author's master's thesis, and the work was funded
-        by Business Finland under the TwinFlow project (7374/31/2023). We gratefully acknowledge the
-        computational resources provided by Aalto Science-IT. We thank Andrew DeLay from Vaisto for his
-        help in preparing the dataset and providing feedback.
+        This work was funded by Business Finland under the TwinFlow project (7374/31/2023). We gratefully
+        acknowledge the computational resources provided by Aalto Science-IT. We thank Andrew DeLay from
+        Vaisto for his help in preparing the dataset and providing feedback.
       </p>
     </div>
   </div>
